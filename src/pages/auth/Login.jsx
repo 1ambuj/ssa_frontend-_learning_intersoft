@@ -6,9 +6,9 @@ import { useAuth } from '../../context/AuthContext'
 import { ApiError } from '../../services/api'
 
 const highlights = [
-  { icon: 'bookOpen', label: 'Curated tax & GST paths' },
-  { icon: 'award', label: 'Track completion & certificates' },
-  { icon: 'shield', label: 'Firm-only secure access' },
+  { icon: 'bookOpen', label: 'GST, Tax & Audit learning paths' },
+  { icon: 'award', label: 'Track progress and certificates' },
+  { icon: 'shield', label: 'Secure access for SSA members' },
 ]
 
 export default function LoginPage() {
@@ -51,176 +51,141 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="relative flex min-h-dvh items-center overflow-hidden bg-brand-950">
-      <div className="pointer-events-none absolute inset-0">
-        <div className="login-grid absolute inset-0 opacity-70" />
-        <div className="animate-float-slow absolute -top-28 -left-20 h-[28rem] w-[28rem] rounded-full bg-primary-600/25 blur-3xl" />
-        <div className="animate-float-delayed absolute top-[28%] -right-28 h-[32rem] w-[32rem] rounded-full bg-orange-500/20 blur-3xl" />
-        <div className="animate-pulse-soft absolute bottom-0 left-1/3 h-64 w-64 -translate-x-1/2 rounded-full bg-sky-400/10 blur-3xl" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(37,99,235,0.18),transparent_42%),radial-gradient(ellipse_at_bottom_right,rgba(249,115,22,0.12),transparent_40%)]" />
-      </div>
+    <div className="grid min-h-dvh lg:grid-cols-2">
+      {/* Left brand panel */}
+      <section className="login-brand-panel relative hidden overflow-hidden text-white lg:flex">
+        <div className="login-brand-grid absolute inset-0" />
 
-      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-8 px-5 py-10 sm:px-8 sm:py-12 lg:grid-cols-2 lg:gap-12 lg:px-10 lg:py-14 xl:gap-16">
-        {/* Left brand panel — vertically centered as one block */}
-        <section className="hidden text-white lg:block">
-          <div className="mx-auto flex max-w-lg flex-col justify-center space-y-8">
-            <div className="animate-fade-up flex items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-400 to-orange-600 text-lg font-bold shadow-lg shadow-orange-500/35 ring-1 ring-white/20">
-                S
-              </div>
-              <div>
-                <p className="text-sm font-bold tracking-[0.2em]">SSA LEARNING</p>
-                <p className="text-xs text-slate-400">Internal Learning Platform</p>
-              </div>
+        <div className="relative z-10 flex w-full flex-col justify-between p-12 xl:p-16">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-500 text-base font-bold">
+              S
             </div>
+            <div>
+              <p className="text-sm font-bold tracking-[0.16em]">SSA LEARNING</p>
+              <p className="text-xs text-slate-400">Internal Learning Platform</p>
+            </div>
+          </div>
 
-            <div className="space-y-5">
-              <p className="animate-fade-up-delay-1 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs text-slate-200 backdrop-blur-sm">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                </span>
-                Secure access for firm members
-              </p>
-
-              <h1 className="animate-fade-up-delay-1 text-4xl leading-[1.12] font-extrabold tracking-tight xl:text-[2.75rem] flex ">
+          <div className="max-w-md space-y-8">
+            <div className="space-y-4">
+              <h1 className="text-4xl leading-tight font-bold tracking-tight xl:text-[2.75rem]">
                 Grow skills.
-                <span className="mt-1 block bg-gradient-to-r from-primary-500 to-sky-300 bg-clip-text text-transparent">
-                  Stay compliant.
-                </span>
+                <span className="mt-1 block text-primary-500">Stay compliant.</span>
               </h1>
-
-              <p className="animate-fade-up-delay-2 max-w-md text-[0.95rem] leading-relaxed text-slate-300">
-                Sign in to access curated courses, GST &amp; tax learning paths,
-                and your team&apos;s progress — all in one place.
+              <p className="text-base leading-relaxed text-slate-400">
+                Access curated courses, tax learning paths, and your team&apos;s
+                progress — all in one place.
               </p>
             </div>
 
-            <ul className="animate-fade-up-delay-3 space-y-2.5">
+            <ul className="space-y-4">
               {highlights.map((item) => (
                 <li
                   key={item.label}
-                  className="flex items-center gap-3 rounded-2xl border border-white/8 bg-white/5 px-3.5 py-2.5 text-sm text-slate-200 backdrop-blur-sm transition duration-300 hover:border-white/15 hover:bg-white/10"
+                  className="flex items-center gap-3 text-sm text-slate-300"
                 >
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-600/20 text-primary-500 ring-1 ring-primary-500/20">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/5 text-primary-400 ring-1 ring-white/10">
                     <Icon name={item.icon} size="sm" />
                   </span>
                   {item.label}
                 </li>
               ))}
             </ul>
-
-            <p className="animate-fade-up-delay-3 text-xs text-slate-500">
-              For authorized employees of the firm only.
-            </p>
           </div>
-        </section>
 
-      
-        <section className="flex w-full items-center justify-center lg:justify-end">
-          <div className="animate-card-in w-full max-w-[26rem]">
-            <div className="rounded-[1.5rem] border border-white/15 bg-white/95 px-6 py-7 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:px-8 sm:py-8">
-              <div className="mb-6 flex items-center gap-3 lg:hidden">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-orange-400 to-orange-600 text-base font-bold text-white shadow-md shadow-orange-500/30">
-                  S
-                </div>
-                <div>
-                  <p className="text-sm font-bold tracking-wide text-slate-900">
-                    SSA LEARNING
-                  </p>
-                  <p className="text-xs text-slate-500">Sign in to continue</p>
-                </div>
-              </div>
+          <p className="text-xs text-slate-500">For authorized employees only</p>
+        </div>
+      </section>
 
-              <div className="mb-5">
-                <p className="mb-1.5 text-[11px] font-semibold tracking-[0.16em] text-primary-600 uppercase">
-                  Member login
-                </p>
-                <h2 className="text-[1.5rem] font-bold tracking-tight text-slate-900 sm:text-[1.65rem]">
-                  Welcome back
-                </h2>
-                <p className="mt-1 text-sm text-slate-500">
-                  Enter your work credentials to access the LMS.
-                </p>
-              </div>
-
-              <form className="space-y-3.5" onSubmit={handleSubmit}>
-                <label className="group block space-y-1.5">
-                  <span className="text-sm font-medium text-slate-700">Email</span>
-                  <input
-                    type="email"
-                    autoComplete="email"
-                    required
-                    value={email}
-                    onChange={(event) => setEmail(event.target.value)}
-                    placeholder="you@firm.com"
-                    className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-900 outline-none transition duration-300 group-hover:border-slate-300 focus:border-primary-500 focus:bg-white focus:shadow-[0_0_0_4px_rgba(37,99,235,0.12)]"
-                  />
-                </label>
-
-                <label className="group block space-y-1.5">
-                  <span className="text-sm font-medium text-slate-700">Password</span>
-                  <div className="relative">
-                    <input
-                      type={showPassword ? 'text' : 'password'}
-                      autoComplete="current-password"
-                      required
-                      value={password}
-                      onChange={(event) => setPassword(event.target.value)}
-                      placeholder="Enter your password"
-                      className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 pr-14 text-sm text-slate-900 outline-none transition duration-300 group-hover:border-slate-300 focus:border-primary-500 focus:bg-white focus:shadow-[0_0_0_4px_rgba(37,99,235,0.12)]"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword((value) => !value)}
-                      className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-lg px-2 py-1 text-xs font-semibold text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
-                    >
-                      {showPassword ? 'Hide' : 'Show'}
-                    </button>
-                  </div>
-                </label>
-
-                {error ? (
-                  <div className="animate-shake rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">
-                    {error}
-                  </div>
-                ) : null}
-
-                <Button
-                  type="submit"
-                  size="lg"
-                  className="mt-1 h-11 w-full rounded-xl shadow-lg shadow-primary-600/25 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary-600/30 active:translate-y-0"
-                  disabled={loading}
-                >
-                  {loading ? (
-                    <span className="inline-flex items-center gap-2">
-                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-                      Signing in...
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-2">
-                      Sign in
-                      <Icon name="arrowRight" size="sm" />
-                    </span>
-                  )}
-                </Button>
-              </form>
-
-              <div className="mt-5 flex items-center gap-3">
-                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
-                <p className="text-[10px] tracking-wide text-slate-400 uppercase">
-                  Authorized only
-                </p>
-                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
-              </div>
-
-              <p className="mt-3 text-center text-xs text-slate-400">
-                Need access? Contact your LMS administrator.
-              </p>
+      {/* Right form */}
+      <section className="flex items-center justify-center bg-slate-50 px-5 py-10 sm:px-8">
+        <div className="w-full max-w-[24rem]">
+          <div className="mb-8 flex items-center gap-3 lg:hidden">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500 text-sm font-bold text-white">
+              S
+            </div>
+            <div>
+              <p className="text-sm font-bold text-slate-900">SSA LEARNING</p>
+              <p className="text-xs text-slate-500">Sign in to continue</p>
             </div>
           </div>
-        </section>
-      </div>
+
+          <div className="rounded-2xl border border-slate-200/80 bg-white p-7 shadow-sm sm:p-8">
+            <div className="mb-6">
+              <h2 className="text-xl font-bold tracking-tight text-slate-900">
+                Welcome back
+              </h2>
+              <p className="mt-1 text-sm text-slate-500">
+                Enter your work credentials to continue.
+              </p>
+            </div>
+
+            <form className="space-y-4" onSubmit={handleSubmit}>
+              <label className="block space-y-1.5">
+                <span className="text-sm font-medium text-slate-700">Email</span>
+                <input
+                  type="email"
+                  autoComplete="email"
+                  required
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  placeholder="you@firm.com"
+                  className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/15"
+                />
+              </label>
+
+              <label className="block space-y-1.5">
+                <span className="text-sm font-medium text-slate-700">Password</span>
+                <div className="relative">
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete="current-password"
+                    required
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                    placeholder="Enter your password"
+                    className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 pr-14 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/15"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((value) => !value)}
+                    className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-md px-2 py-1 text-xs font-medium text-slate-500 hover:text-slate-800"
+                  >
+                    {showPassword ? 'Hide' : 'Show'}
+                  </button>
+                </div>
+              </label>
+
+              {error ? (
+                <div className="animate-shake rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">
+                  {error}
+                </div>
+              ) : null}
+
+              <Button
+                type="submit"
+                size="lg"
+                className="h-11 w-full rounded-xl"
+                disabled={loading}
+              >
+                {loading ? (
+                  <span className="inline-flex items-center gap-2">
+                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+                    Signing in...
+                  </span>
+                ) : (
+                  'Sign in'
+                )}
+              </Button>
+            </form>
+
+            <p className="mt-6 text-center text-xs text-slate-400">
+              Need access? Contact your LMS administrator.
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }
